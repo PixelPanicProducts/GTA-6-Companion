@@ -20,7 +20,14 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+      - name: Prepare offline guide
+        run: |
+          mkdir -p app/src/main/assets
+          cp GTA_6_Companion.html app/src/main/assets/index.html
+          test $(wc -c < app/src/main/assets/index.html) -gt 1000000
       - run: gradle assembleDebug --no-daemon
+      - name: Verify packaged guide
+        run: unzip -l app/build/outputs/apk/debug/app-debug.apk | grep 'assets/index.html'
       - run: cp app/build/outputs/apk/debug/app-debug.apk GTA-6-Companion.apk
       - uses: actions/upload-artifact@v4
         with:
