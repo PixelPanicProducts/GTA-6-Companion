@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+ namespace 'com.pixelpanicproducts.gta6companion'
+ compileSdk 35
+ defaultConfig { applicationId 'com.pixelpanicproducts.gta6companion'; minSdk 23; targetSdk 28; versionCode 1; versionName '1.0' }
+ sourceSets { main { assets.srcDirs = [layout.buildDirectory.dir('generated/guide').get().asFile] } }
+}
+tasks.register('copyGuide', Copy) {
+ from rootProject.file('GTA_6_Companion.html')
+ into layout.buildDirectory.dir('generated/guide')
+ rename { 'index.html' }
+}
+tasks.named('preBuild').configure { dependsOn 'copyGuide' }
